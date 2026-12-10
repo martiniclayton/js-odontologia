@@ -96,10 +96,10 @@
   bottom: 0;
   left: var(--pos);
   z-index: 2;
-  width: 2px;
-  margin-left: -1px;
+  width: 1.5px;
+  margin-left: -0.75px;
   background: #fff;
-  box-shadow: 0 0 12px rgba(15, 18, 22, 0.35);
+  box-shadow: 0 0 10px rgba(15, 18, 22, 0.25);
   pointer-events: none;
 }
 
@@ -109,17 +109,28 @@
   left: var(--pos);
   z-index: 4;
   transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 0;
+  border: 1px solid rgba(28, 40, 48, 0.14);
   background: #fff;
   color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 12px rgba(15, 18, 22, 0.35);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.28),
+    0 8px 24px -6px rgba(15, 18, 22, 0.4);
   pointer-events: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ba-slider:hover .ba-handle,
+.ba-slider:focus-visible .ba-handle {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 0 0 9px rgba(255, 255, 255, 0.32),
+    0 10px 28px -6px rgba(15, 18, 22, 0.45);
 }
 
 .ba-caption {
@@ -147,6 +158,61 @@
 @media (min-width: 1024px) {
   .ba-figure {
     height: 680px;
+  }
+}
+
+/* Variante carrossel (JS Odontologia): cards arredondados lado a lado,
+   tag do procedimento no topo e rótulos Antes/Depois na base. */
+.ba-track {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.ba-track::-webkit-scrollbar {
+  display: none;
+}
+.ba-carousel .ba-figure {
+  height: 520px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  isolation: isolate;
+}
+.ba-carousel .ba-slider:focus-visible {
+  outline-offset: -3px;
+  border-radius: 20px;
+}
+.ba-carousel .ba-caption {
+  top: 16px;
+  bottom: auto;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 14px -6px rgba(15, 18, 22, 0.35);
+}
+.ba-carousel .ba-label {
+  top: auto;
+  bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.ba-carousel .ba-label-before {
+  left: 16px;
+}
+.ba-carousel .ba-label-after {
+  right: 16px;
+}
+@media (min-width: 1024px) {
+  .ba-carousel .ba-figure {
+    height: 540px;
   }
 }
 
