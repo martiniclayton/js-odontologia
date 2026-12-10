@@ -73,6 +73,7 @@
   --color-cream: var(--cream);
   --color-ink: var(--ink);
   --color-offwhite: var(--offwhite);
+  --color-line: var(--line);
   --color-js-text: var(--js-text);
   --color-js-muted: var(--js-muted);
   --color-js-blue: var(--js-blue);
@@ -92,6 +93,7 @@
   --cream: oklch(0.9733 0.007 88.64); /* #F8F6F1 */
   --ink: oklch(0.2693 0.0223 237.86); /* #1c2830 */
   --offwhite: oklch(0.9741 0.0035 219.53); /* #f4f7f8 */
+  --line: #e5e5e0;
   --js-text: oklch(0.301 0.0262 239.8); /* #22303a */
   --js-muted: oklch(0.5271 0.0267 232.29); /* #5c6e78 */
   --js-blue: oklch(0.6696 0.0376 229.64); /* #7e9aa8 */
