@@ -395,39 +395,52 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="inicio" className="relative scroll-mt-24 overflow-hidden bg-cream pb-[120px] pt-[88px] lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-[136px] lg:pt-[168px]">
-      <div
-        className="pointer-events-none absolute bottom-[-4%] right-[-2%] z-0 hidden select-none whitespace-nowrap font-display text-[clamp(9rem,26vw,22rem)] font-bold leading-[0.8] tracking-[-0.04em] text-ink/[0.05] lg:block"
-        aria-hidden="true"
-      >
-        Sorriso
-      </div>
+    <section
+      id="inicio"
+      className="relative scroll-mt-24 overflow-hidden bg-cream pb-[120px] pt-[100px] lg:flex lg:min-h-[90vh] lg:flex-col lg:justify-center lg:pb-[120px] lg:pt-[140px]"
+    >
       <div className={`${CONTAINER} relative z-[1] w-full`}>
-        <div className="grid items-center gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div>
-            <p className={`${EYEBROW} mb-3 lg:mb-5`}>
+        <div className="grid items-center gap-10 lg:grid-cols-[55fr_45fr] lg:gap-16">
+          <div className="flex flex-col">
+            <p className="flex items-center gap-4 text-[0.7rem] font-medium uppercase tracking-[0.32em] text-js-blue-deep">
+              <span className="h-px w-10 bg-js-blue-deep/60" aria-hidden="true" />
               Implantodontia · Balneário São Francisco — SP
             </p>
-            <h1 className="font-display text-[clamp(2.9rem,6.5vw,5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-ink">
+            <h1 className="mt-7 font-serif text-[clamp(3.25rem,7vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.015em] text-ink text-balance">
               Dra. Jéssica
               <br />
-              Soares
+              <span className="italic font-medium text-js-blue-deep">Soares</span>
             </h1>
-            <p className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.22em] text-ink lg:mt-7">
+            <p className="mt-8 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.24em] text-ink">
               Implantodontista + Clínica Geral
             </p>
-            <p className="mt-4 max-w-[520px] text-base leading-[1.65] text-js-muted lg:mt-5">
+            <p className="mt-4 max-w-[480px] font-sans text-[1.0625rem] leading-relaxed text-js-muted text-pretty">
               Especialista em devolver mais do que dentes: autoestima e qualidade de vida.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3.5 lg:mt-7">
-              <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-                Agende sua consulta {ARROW}
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener"
+                className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 font-sans text-[0.875rem] font-medium tracking-[0.01em] text-primary-foreground shadow-[0_10px_30px_-12px_rgba(28,40,48,0.55)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:bg-js-text hover:shadow-[0_18px_40px_-14px_rgba(28,40,48,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-[18px] fill-current opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04" />
+                </svg>
+                Agende sua consulta
               </a>
-              <a href="#tratamentos" className={BTN_OUTLINE}>
+              <a
+                href="#tratamentos"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 font-sans text-[0.875rem] font-medium text-ink transition-all duration-500 ease-out hover:border-ink hover:bg-ink/[0.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              >
                 Ver tratamentos
               </a>
             </div>
-            <div className="mt-6 flex flex-wrap gap-7 lg:mt-8">
+            <div className="mt-10 flex flex-wrap gap-7">
               <a
                 href={INSTAGRAM}
                 target="_blank"
@@ -446,18 +459,26 @@ function Hero() {
               </a>
             </div>
           </div>
-          <div className="relative max-lg:order-first">
+          <div className="relative max-lg:order-first lg:pl-4">
             <img
               src="/images/hero.jpg"
               alt="Dra. Jéssica Soares, implantodontista, em seu consultório odontológico no Balneário São Francisco, zona sul de São Paulo - SP"
-              className="aspect-[4/5] w-full rounded-[32px] object-cover object-[center_20%] shadow-[0_24px_60px_rgba(28,40,48,0.14)] lg:aspect-[4/4.6]"
+              className="aspect-[4/5] w-full rounded-[24px_24px_120px_24px] object-cover object-[center_20%] shadow-[0_40px_80px_-30px_rgba(28,40,48,0.35)] max-lg:rounded-[20px_20px_80px_20px] lg:aspect-[4/5.2]"
             />
-            <span className="absolute bottom-5 left-5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[0_8px_24px_rgba(28,40,48,0.12)]">
-              Agenda aberta
-            </span>
-            <span className="absolute bottom-5 right-[22px] rounded-full bg-ink/55 px-3.5 py-2 font-display text-[1.125rem] font-bold tracking-[-0.02em] text-white backdrop-blur-md [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
-              JS
-            </span>
+            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-ink/5 bg-cream/90 px-5 py-3.5 shadow-[0_20px_40px_-16px_rgba(28,40,48,0.3)] backdrop-blur-md lg:-left-6 lg:bottom-10">
+              <span className="flex items-center gap-1.5 font-serif text-[1.6rem] font-semibold leading-none text-ink">
+                <svg viewBox="0 0 24 24" className="size-[18px] fill-js-blue-deep" aria-hidden="true">
+                  <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" />
+                </svg>
+                5.0
+              </span>
+              <span className="h-8 w-px bg-ink/15" aria-hidden="true" />
+              <span className="font-sans text-[0.75rem] leading-snug text-js-muted">
+                <span className="sr-only">Nota 5.0 </span>no Google
+                <br />
+                <span className="font-semibold text-ink">+99% de recomendação</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>
