@@ -21,7 +21,10 @@
 // procedência a confirmar com a clínica.
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BeforeAfterSlider } from "@/components/before-after";
+import {
+  BeforeAfterCarousel,
+  type BeforeAfterCase,
+} from "@/components/before-after-carousel";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -722,6 +725,15 @@ function Treatments() {
 
 /* ---------------- Antes e depois (comparador do minhaestetica) ---------------- */
 
+const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
+  { n: 1, procedure: "Reabilitação com Implantes" },
+  { n: 2, procedure: "Facetas em Resina" },
+  { n: 3, procedure: "Reabilitação com Implantes" },
+  { n: 4, procedure: "Facetas em Resina" },
+  { n: 5, procedure: "Fechamento de Diastema" },
+  { n: 6, procedure: "Prótese Dentária" },
+];
+
 function BeforeAfter() {
   return (
     <section className="bg-background py-16 md:py-24" id="resultados">
@@ -734,21 +746,10 @@ function BeforeAfter() {
             depois.
           </p>
         </div>
-      </div>
-      <div className="ba-panels ba-grid mt-12 md:mt-16">
-        {[1, 2, 3, 4, 5, 6].map((n) => (
-          <BeforeAfterSlider
-            key={n}
-            image={`/images/caso${n}.jpg`}
-            beforeImage={`/images/antes-depois/caso${n}-antes.jpg`}
-            afterImage={`/images/antes-depois/caso${n}-depois.jpg`}
-            alt={`Antes e depois de tratamento odontológico realizado pela Dra. Jéssica Soares — caso ${n}`}
-            caption={`Caso ${n}`}
-          />
-        ))}
-      </div>
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="mt-12 text-center">
+        <div className="mt-12 md:mt-16">
+          <BeforeAfterCarousel cases={BEFORE_AFTER_CASES} />
+        </div>
+        <div className="mt-14 text-center">
           <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
             Agende sua consulta {ARROW}
           </a>
