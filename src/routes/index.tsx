@@ -1,16 +1,27 @@
 // Home — JS Odontologia (Unidade II · Balneário São Francisco)
-// Site real da Dra. Jéssica Soares, construído a partir do modelo estático
-// validado (v7.3) em ~/workspace/modelo-js-odontologia/template.html.
+// Site real da Dra. Jéssica Soares.
+// REFEITO em 2026-12-10 com o modelo VISUAL do minhaestetica
+// (odonto-care-center, commit 8afa989): cards de tratamento dele (carrossel
+// com foto 4:3, número, título, descrição e CTA de WhatsApp), títulos e
+// tamanhos de fonte dele (H2 1.9rem/2.6rem, seções py-16 md:py-24,
+// container 1400px), comparador antes/depois arrastável dele
+// (BeforeAfterSlider, com as fotos reais dos 6 casos, divididas em
+// antes/depois), "Em três passos", "Sobre a clínica", depoimentos, FAQ,
+// agendamento e localização nos layouts dele.
+// A HERO é do Mara Vesper (mantida por decisão do Clayton), assim como o
+// marquee e o sub-hero com o vídeo de implante.
 // Textos literais do site dela e do Google; nada inventado: sem preços,
 // e-mail, horários, formação/anos de experiência ou convênios. O que não foi
 // encontrado segue "a confirmar com a clínica" ou fora do site.
 // Descrições dos tratamentos 2, 4, 5, 6, 7 e 8 são rascunhos a validar com a
 // clínica (itens 1 e 3 são paráfrases do site dela).
 // Fotos dos 8 tratamentos são GERADAS (ilustrativas, 4:3) — não apresentadas
-// como fotos reais da clínica. Fotos dos 3 cards principais e o vídeo do
-// sub-hero foram enviados pelo Clayton — procedência a confirmar com a clínica.
+// como fotos reais da clínica. As fotos dos casos de antes/depois são reais,
+// publicadas com autorização. O vídeo do sub-hero foi enviado pelo Clayton —
+// procedência a confirmar com a clínica.
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { BeforeAfterSlider } from "@/components/before-after";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -49,10 +60,10 @@ const MAP_EMBED =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3653.3515365634057!2d-46.64791770000001!3d-23.6991373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce45a3e446d51f%3A0x34f73c86c908d114!2sJS%20Cl%C3%ADnica%20Odontol%C3%B3gica%20II!5e0!3m2!1spt-BR!2sbr!4v1778517496302!5m2!1spt-BR!2sbr";
 
 const NAV_LINKS = [
-  { label: "Início", href: "#inicio" },
   { label: "Tratamentos", href: "#tratamentos" },
   { label: "Resultados", href: "#resultados" },
   { label: "Como funciona", href: "#como-funciona" },
+  { label: "Sobre a clínica", href: "#clinica" },
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Localização", href: "#localizacao" },
 ];
@@ -68,46 +79,7 @@ const MARQUEE_TREATMENTS = [
   "Tratamento de Canal",
 ];
 
-const TRUST_ITEMS = [
-  { label: "Registro profissional", value: "CRO-SP 144552" },
-  { label: "Opiniões reais de pacientes", value: "Avaliações 5 estrelas no Google" },
-  { label: "Resultados com autorização", value: "6 casos reais de antes e depois" },
-  { label: "Fonte: Perfil de Empresa do Google", value: "95% de pacientes satisfeitos" },
-];
-
-type IntroCard = {
-  image: string;
-  alt: string;
-  title: { text: string; big?: boolean }[];
-  sub: string;
-  text: string;
-};
-
-const INTRO_CARDS: IntroCard[] = [
-  {
-    image: "/images/intro-implantodontia.jpg",
-    alt: "Procedimento odontológico em close, com isolamento absoluto",
-    title: [{ text: "implantodontia" }],
-    sub: "Função, estética e confiança",
-    text: "Especialista em Implantodontia, Reabilitação Oral e Prótese Dentária, oferecendo tratamentos completos e personalizados para devolver função, estética e confiança ao seu sorriso.",
-  },
-  {
-    image: "/images/intro-reabilitacao-oral.jpg",
-    alt: "Paciente sorrindo durante atendimento odontológico",
-    title: [{ text: "reabilitação" }, { text: "oral", big: true }],
-    sub: "Estética e funcionalidade",
-    text: "Na reabilitação oral, meu foco é restaurar de forma integral a saúde bucal, unindo estética e funcionalidade para transformar sorrisos e melhorar a qualidade de vida.",
-  },
-  {
-    image: "/images/intro-protese-dentaria.jpg",
-    alt: "Modelo de prótese dentária superior segurado com luvas",
-    title: [{ text: "prótese" }, { text: "dentária", big: true }],
-    sub: "Naturalidade, harmonia e conforto",
-    text: "Como protesista, desenvolvo soluções em próteses dentárias que proporcionam naturalidade, harmonia e conforto, devolvendo a segurança para sorrir, falar e se alimentar.",
-  },
-];
-
-const SPECIALIST_CHECKS = [
+const ABOUT_CHECKS = [
   "Atendimento Humanizado",
   "Tratamentos qualificados",
   "Qualidade de vida",
@@ -121,59 +93,62 @@ const TREATMENTS: Treatment[] = [
     num: "01",
     name: "Implantes",
     image: "/images/tratamentos/implantes.jpg",
-    alt: "Ilustração de implante dentário",
+    alt: "Foto ilustrativa de implante dentário",
     desc: "Devolve função, estética e confiança ao sorriso.",
   },
   {
     num: "02",
     name: "Enxerto Ósseo",
     image: "/images/tratamentos/enxerto-osseo.jpg",
-    alt: "Ilustração de enxerto ósseo",
+    alt: "Foto ilustrativa de enxerto ósseo",
     desc: "Prepara a base óssea para receber o implante com segurança.",
   },
   {
     num: "03",
     name: "Próteses Dentárias",
     image: "/images/tratamentos/proteses.jpg",
-    alt: "Ilustração de prótese dentária",
+    alt: "Foto ilustrativa de prótese dentária",
     desc: "Naturalidade, harmonia e conforto para sorrir, falar e se alimentar.",
   },
   {
     num: "04",
     name: "Ortodontia Fixa",
     image: "/images/tratamentos/ortodontia-fixa.jpg",
-    alt: "Ilustração de ortodontia fixa",
+    alt: "Foto ilustrativa de ortodontia fixa",
     desc: "Alinha os dentes e corrige a mordida com aparelho fixo.",
   },
   {
     num: "05",
     name: "Clínico Geral",
     image: "/images/tratamentos/clinico-geral.jpg",
-    alt: "Ilustração de atendimento clínico geral",
+    alt: "Foto ilustrativa de atendimento clínico geral",
     desc: "Cuidados preventivos e tratamentos de rotina para a saúde bucal.",
   },
   {
     num: "06",
     name: "Alinhadores Invisíveis (Invisalign)",
     image: "/images/tratamentos/alinhadores.jpg",
-    alt: "Ilustração de alinhador invisível",
+    alt: "Foto ilustrativa de alinhador invisível",
     desc: "Alinhamento discreto e removível, sem aparelho fixo.",
   },
   {
     num: "07",
     name: "Facetas em Resina",
     image: "/images/tratamentos/facetas.jpg",
-    alt: "Ilustração de faceta em resina",
+    alt: "Foto ilustrativa de faceta em resina",
     desc: "Corrige a forma e a cor dos dentes com naturalidade.",
   },
   {
     num: "08",
     name: "Tratamento de Canal",
     image: "/images/tratamentos/canal.jpg",
-    alt: "Ilustração de tratamento de canal",
+    alt: "Foto ilustrativa de tratamento de canal",
     desc: "Trata o interior do dente para aliviar a dor e preservá-lo.",
   },
 ];
+
+const treatmentWhatsAppUrl = (treatmentName: string) =>
+  `https://wa.me/5511956021384?text=${encodeURIComponent(`Olá! Tenho interesse no tratamento ${treatmentName}.`)}`;
 
 const STEPS = [
   {
@@ -260,31 +235,45 @@ const SPEC_CHIPS = [
 
 const FOOTER_NAV = [
   { label: "Início", href: "#inicio" },
-  { label: "A especialista", href: "#especialista" },
   { label: "Tratamentos", href: "#tratamentos" },
   { label: "Resultados", href: "#resultados" },
   { label: "Como funciona", href: "#como-funciona" },
+  { label: "Sobre a clínica", href: "#clinica" },
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Dúvidas", href: "#faq" },
-  { label: "Dra. Jéssica", href: "#dra-jessica" },
   { label: "Localização", href: "#localizacao" },
 ];
 
-/* ---------------- Utilidades de estilo ---------------- */
+/* ---------------- Utilidades de estilo (modelo minhaestetica) ---------------- */
 
-const CONTAINER = "mx-auto max-w-[1400px] px-6 lg:px-12";
-const SECTION_PAD = "py-16 lg:py-24";
-const EYEBROW =
-  "mb-5 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-js-blue-deep";
+const CONTAINER = "mx-auto max-w-[1400px] px-6 md:px-10";
+const SECTION_PAD = "py-16 md:py-24";
+const EYEBROW = "eyebrow text-js-blue-deep";
 const H2 =
-  "font-display text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink lg:text-[1.95rem]";
-const LEAD = "text-base leading-[1.65] text-js-muted";
+  "mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight text-ink md:text-[2.6rem]";
+const LEAD = "mt-6 text-sm leading-relaxed text-muted-foreground";
 const BTN_DARK =
-  "group inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-[13px] text-sm font-semibold text-white transition-colors hover:bg-js-blue-deep";
+  "arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-primary-foreground transition-colors duration-400 hover:bg-js-blue-deep";
 const BTN_OUTLINE =
-  "inline-flex items-center justify-center gap-2.5 rounded-full border border-border bg-transparent px-6 py-[13px] text-sm font-semibold text-ink transition-colors hover:border-js-blue hover:text-js-blue-deep";
-const ARROW =
-  "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1";
+  "inline-flex items-center rounded-lg border border-border px-6 py-3 text-[0.82rem] tracking-wide text-ink transition-colors duration-300 hover:border-js-blue-deep hover:text-js-blue-deep";
+const ARROW = (
+  <svg
+    className="arrow size-4"
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+);
 
 function useReveal() {
   useEffect(() => {
@@ -360,7 +349,12 @@ function Navbar() {
             ))}
           </ul>
         </nav>
-        <a href={WA} target="_blank" rel="noopener" className={`${BTN_DARK} hidden px-[22px] py-[11px] min-[1280px]:inline-flex`}>
+        <a
+          href={WA}
+          target="_blank"
+          rel="noopener"
+          className={`${BTN_DARK} hidden min-[1280px]:inline-flex`}
+        >
           Agendar consulta
         </a>
         <button
@@ -388,7 +382,7 @@ function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href={WA} target="_blank" rel="noopener" className={`${BTN_DARK} mt-5 w-full`}>
+          <a href={WA} target="_blank" rel="noopener" className={`${BTN_DARK} mt-5 w-full justify-center`}>
             Agendar consulta
           </a>
         </div>
@@ -397,13 +391,13 @@ function Navbar() {
   );
 }
 
-/* ---------------- Hero (Mara Vesper) + marquee ---------------- */
+/* ---------------- Hero (Mara Vesper, mantida) + marquee ---------------- */
 
 function Hero() {
   return (
     <section id="inicio" className="relative scroll-mt-24 overflow-hidden bg-cream pb-[120px] pt-[88px] lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-[136px] lg:pt-[168px]">
       <div
-        className="pointer-events-none absolute bottom-[-4%] right-[-2%] z-0 select-none whitespace-nowrap font-display text-[clamp(9rem,26vw,22rem)] font-bold leading-[0.8] tracking-[-0.04em] text-ink/[0.05]"
+        className="pointer-events-none absolute bottom-[-4%] right-[-2%] z-0 hidden select-none whitespace-nowrap font-display text-[clamp(9rem,26vw,22rem)] font-bold leading-[0.8] tracking-[-0.04em] text-ink/[0.05] lg:block"
         aria-hidden="true"
       >
         Sorriso
@@ -427,7 +421,7 @@ function Hero() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3.5 lg:mt-7">
               <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-                Agende sua consulta <span className={ARROW}>→</span>
+                Agende sua consulta {ARROW}
               </a>
               <a href="#tratamentos" className={BTN_OUTLINE}>
                 Ver tratamentos
@@ -496,7 +490,7 @@ function Hero() {
   );
 }
 
-/* ---------------- Sub-hero: vídeo Implantodontia ---------------- */
+/* ---------------- Sub-hero: vídeo Implantodontia (mantido) ---------------- */
 
 function SubHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -552,7 +546,7 @@ function SubHero() {
       <div className={CONTAINER}>
         <div data-reveal className={`${SECTION_PAD} mx-auto mb-0 max-w-[720px] text-center`}>
           <h2 className={H2}>Implantes que devolvem função, estética e confiança ao seu sorriso</h2>
-          <p className={`${LEAD} mx-auto mt-5 max-w-[640px]`}>
+          <p className={`${LEAD} mx-auto max-w-[640px]`}>
             Especialista em Implantodontia, Reabilitação Oral e Prótese Dentária, a Dra. Jéssica
             Soares oferece tratamentos completos e personalizados para cada paciente.
           </p>
@@ -562,349 +556,259 @@ function SubHero() {
   );
 }
 
-/* ---------------- Faixa de confiança ---------------- */
+/* ---------------- Tratamentos (carrossel do minhaestetica, sem filtro) ---------------- */
 
-function TrustStrip() {
+function TreatmentsCarousel({ items }: { items: Treatment[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [pages, setPages] = useState(1);
+
+  const perView = () => {
+    const track = trackRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return 1;
+    return Math.max(1, Math.round(track.clientWidth / (card.offsetWidth + 1)));
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollLeft = 0;
+    setActive(0);
+    const update = () => {
+      const card = track.firstElementChild as HTMLElement | null;
+      const count = Math.max(1, items.length - perView() + 1);
+      setPages(count);
+      if (!card) {
+        setActive(0);
+        return;
+      }
+      const step = card.offsetWidth + 1;
+      setActive(Math.min(count - 1, Math.round(track.scrollLeft / step)));
+    };
+    update();
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      track.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [items]);
+
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return;
+    const target = Math.max(0, Math.min(pages - 1, index));
+    track.scrollTo({ left: target * (card.offsetWidth + 1), behavior: "smooth" });
+  };
+
+  const arrow =
+    "treatments-arrow absolute top-1/2 z-10 size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/90 text-ink shadow-soft backdrop-blur-sm transition-all duration-300 hover:border-js-blue-deep hover:text-js-blue-deep";
+
   return (
-    <div className="border-b border-ink/[0.08] bg-cream py-8">
-      <div className={CONTAINER}>
-        <ul className="grid list-none gap-5 text-center min-[900px]:grid-cols-4 min-[900px]:gap-8 min-[900px]:text-left">
-          {TRUST_ITEMS.map((item) => (
-            <li key={item.label}>
-              <span className="mb-1.5 block text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-js-muted">
-                {item.label}
-              </span>
-              <strong className="block font-display text-[1.0625rem] font-semibold text-ink">
-                {item.value}
-              </strong>
-            </li>
-          ))}
-        </ul>
+    <div className="relative mt-20" role="region" aria-roledescription="carrossel" aria-label="Tratamentos">
+      <style>{`.treatments-arrow{display:none}.treatments-arrow:disabled{opacity:0;pointer-events:none}@media (min-width:768px){.treatments-arrow{display:flex}}`}</style>
+      <button type="button" className={arrow + " -left-5"} onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Tratamento anterior">
+        <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button type="button" className={arrow + " -right-5"} onClick={() => goTo(active + 1)} disabled={active >= pages - 1} aria-label="Próximo tratamento">
+        <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+      <div ref={trackRef} className="flex snap-x snap-mandatory gap-px overflow-x-auto bg-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.map((t, i) => {
+          return (
+            <article key={t.name} className="group flex w-[85%] shrink-0 snap-start flex-col bg-background transition-colors duration-500 hover:bg-js-blue-wash sm:w-[calc((100%-1px)/2)] lg:w-[calc((100%-2px)/3)]" aria-label={`${i + 1} de ${items.length}`}>
+              <div className="aspect-[4/3] overflow-hidden">
+                <img className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" src={t.image} alt={t.alt} width="960" height="720" loading="lazy" />
+              </div>
+              <div className="flex flex-1 flex-col p-8 md:p-10">
+                <span className="eyebrow text-muted-foreground">{t.num}</span>
+                <h3 className="mt-6 text-[1.2rem] font-medium leading-snug tracking-tight">{t.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
+                <a className="eyebrow mt-8 self-start border-b border-js-blue-deep/50 pb-1 text-ink transition-colors duration-300 hover:text-js-blue-deep max-md:self-center" href={treatmentWhatsAppUrl(t.name)} target="_blank" rel="noopener noreferrer">Saiba mais</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="mt-8 flex justify-center gap-2">
+        {Array.from({ length: pages }, (_, i) => (
+          <button key={i} type="button" onClick={() => goTo(i)} aria-label={`Ir para o slide ${i + 1}`} aria-current={i === active ? "true" : undefined} className={"h-1.5 rounded-full transition-all duration-300 " + (i === active ? "w-8 bg-js-blue-deep" : "w-1.5 bg-border hover:bg-js-blue-deep/50")} />
+        ))}
       </div>
     </div>
   );
 }
 
-/* ---------------- 3 cards principais (estilo Kamila) ---------------- */
-
-function IntroCards() {
-  return (
-    <section className="bg-white pb-16 lg:pb-24">
-      <div className={CONTAINER}>
-        <div className="grid gap-5 min-[900px]:grid-cols-3">
-          {INTRO_CARDS.map((card) => (
-            <article
-              key={card.sub}
-              data-reveal
-              className="relative aspect-[3/4] overflow-hidden rounded-[20px] [container-type:inline-size]"
-            >
-              <div className="absolute inset-0">
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  loading="lazy"
-                  className="size-full object-cover object-center"
-                />
-              </div>
-              <div
-                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(28,40,48,0.55)_0%,rgba(28,40,48,0.28)_22%,rgba(28,40,48,0)_40%)]"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(28,40,48,0.96)_0%,rgba(28,40,48,0.9)_20%,rgba(28,40,48,0.55)_34%,rgba(28,40,48,0.15)_46%,rgba(28,40,48,0)_58%)]"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute right-[22px] top-[22px] z-[2] rounded-full bg-ink/55 px-3 py-[7px] font-display text-[0.9375rem] font-bold tracking-[-0.02em] text-white backdrop-blur-md [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]"
-                aria-hidden="true"
-              >
-                JS
-              </span>
-              <div className="absolute inset-x-0 top-0 z-[1] pb-0 pl-6 pr-16 pt-[26px]">
-                <h3 className="font-display text-[clamp(1.35rem,8.5cqw,2.375rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-white [text-shadow:0_2px_16px_rgba(28,40,48,0.35)]">
-                  {card.title.map((part) => (
-                    <span key={part.text} className={`block ${part.big ? "text-[1.35em]" : ""}`}>
-                      {part.text}
-                    </span>
-                  ))}
-                </h3>
-                <p className="mt-3.5 text-[2.6cqw] font-semibold uppercase leading-[1.8] tracking-[0.1em] text-white/90 [text-shadow:0_1px_10px_rgba(28,40,48,0.35)] lg:whitespace-nowrap">
-                  {card.sub}
-                </p>
-              </div>
-              <div className="absolute inset-x-0 bottom-0 z-[1] flex flex-col items-start px-7 pb-6 pt-7">
-                <p className="mb-[18px] text-[0.9375rem] leading-[1.55] text-white/90">{card.text}</p>
-                <a
-                  href={WA}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-js-blue-wash"
-                >
-                  Agende sua consulta <span>→</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Especialista ---------------- */
-
-function Specialist() {
-  return (
-    <section id="especialista" className={`${SECTION_PAD} scroll-mt-24 bg-white`}>
-      <div className={CONTAINER}>
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div data-reveal>
-            <img
-              src="/images/cadeira.jpg"
-              alt="Dra. Jéssica Soares sentada ao lado da cadeira odontológica"
-              loading="lazy"
-              className="aspect-[4/3] w-full rounded-[2px] object-cover"
-            />
-          </div>
-          <div data-reveal>
-            <Eyebrow>Experiência e Dedicação</Eyebrow>
-            <h2 className={`${H2} mb-6`}>Especialista em Implantodontia e Clínica Geral</h2>
-            <p className={`${LEAD} mb-4`}>
-              Dra. Jéssica Soares é reconhecida por sua atuação clínica e pelo domínio em
-              Implantes, Enxerto Ósseo, Reabilitação Oral e Prótese Dentária, além de sua
-              experiência em Odontologia Estética e Harmonização Facial. Seu compromisso é
-              oferecer um atendimento humanizado e qualificado, com foco em segurança,
-              naturalidade e resultados duradouros para cada paciente.
-            </p>
-            <ul className="my-8 list-none">
-              {SPECIALIST_CHECKS.map((item) => (
-                <li
-                  key={item}
-                  className="relative border-t border-border py-3 pl-9 font-medium last:border-b"
-                >
-                  <span className="absolute left-0 top-[17px] flex size-5 items-center justify-center rounded-full bg-js-blue-wash">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#5f7a88"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="size-3"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 6L9 17l-5-5" />
-                    </svg>
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={WA}
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-ink underline underline-offset-4 hover:text-js-blue-deep"
-            >
-              Agende a sua consulta
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Tratamentos ---------------- */
-
 function Treatments() {
   return (
-    <section id="tratamentos" className={`${SECTION_PAD} scroll-mt-24 bg-cream`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mb-12 grid gap-6 lg:grid-cols-[7fr_4fr] lg:items-end lg:gap-10">
-          <div>
-            <Eyebrow>Tratamentos</Eyebrow>
-            <h2 className={H2}>Conheça nossos Tratamentos</h2>
+    <section className="bg-offwhite py-16 md:py-24" id="tratamentos">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+          <div data-reveal className="md:col-span-7">
+            <Eyebrow>Especialidades</Eyebrow>
+            <h2 className={H2}>Conheça nossos tratamentos</h2>
           </div>
-          <p className={`${LEAD} lg:ml-auto`}>
-            Do implante ao canal — oito tratamentos para cuidar do seu sorriso. Agende sua
-            avaliação pelo WhatsApp.
-          </p>
+          <div data-reveal className="md:col-span-4 md:col-start-9">
+            <p className="text-sm leading-relaxed text-muted-foreground">Do implante ao canal — oito tratamentos para cuidar do seu sorriso. Toque em um tratamento para iniciar o agendamento já com a mensagem pronta.</p>
+          </div>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TREATMENTS.map((t) => (
-            <article
-              key={t.num}
-              className="flex flex-col rounded-[2px] border border-border bg-white transition-[border-color,box-shadow] duration-200 hover:border-js-blue-soft hover:shadow-[0_12px_40px_rgba(28,40,48,0.06)]"
-            >
-              <img
-                src={t.image}
-                alt={t.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col px-7 py-8">
-                <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-js-muted">
-                  {t.num}
-                </span>
-                <h3 className="mb-2 mt-5 font-display text-[1.125rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
-                  {t.name}
-                </h3>
-                <p className="min-h-[2.9em] flex-1 text-sm leading-[1.6] text-js-muted">{t.desc}</p>
-                <a
-                  href={WA}
-                  target="_blank"
-                  rel="noopener"
-                  className="mt-6 self-start border-b border-js-blue-soft pb-1 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-ink no-underline transition-colors hover:text-js-blue-deep"
-                >
-                  Agende sua consulta
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <TreatmentsCarousel items={TREATMENTS} />
       </div>
     </section>
   );
 }
 
-/* ---------------- Antes e depois ---------------- */
+/* ---------------- Antes e depois (comparador do minhaestetica) ---------------- */
 
 function BeforeAfter() {
   return (
-    <section id="resultados" className={`${SECTION_PAD} scroll-mt-24 bg-white`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mx-auto mb-14 max-w-[720px] text-center">
-          <Eyebrow>Resultados reais</Eyebrow>
-          <h2 className={H2}>Veja o antes e depois</h2>
-          <p className={`${LEAD} mx-auto mt-5 max-w-[640px]`}>Casos reais de pacientes da clínica.</p>
+    <section className="bg-background py-16 md:py-24" id="resultados">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div data-reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow>Antes e depois</Eyebrow>
+          <h2 className={H2}>Cada resultado começa com uma avaliação.</h2>
+          <p className={`${LEAD} mx-auto max-w-2xl`}>
+            Casos reais de pacientes da clínica. Arraste a alça para comparar o antes e o
+            depois.
+          </p>
         </div>
-        <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <figure
-              key={n}
-              data-reveal
-              className="relative overflow-hidden rounded-[2px] border border-border"
-            >
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={`/images/caso${n}.jpg`}
-                  alt={`Antes e depois de tratamento odontológico realizado pela Dra. Jéssica Soares — caso ${n}`}
-                  loading="lazy"
-                  className="size-full object-cover object-center"
-                />
-              </div>
-              <span className="absolute left-3.5 top-3.5 rounded-full bg-ink/55 px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                Antes
-              </span>
-              <span className="absolute right-3.5 top-3.5 rounded-full bg-ink/55 px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                Depois
-              </span>
-              <p className="absolute bottom-3.5 left-3.5 m-0 rounded-full bg-ink/[0.65] px-3.5 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
-                Caso {n}
-              </p>
-            </figure>
-          ))}
-        </div>
-        <p data-reveal className="mx-auto mt-12 max-w-[640px] text-center text-sm text-js-muted">
-          Imagens de pacientes reais, publicadas com autorização. Os resultados podem variar de
-          pessoa para pessoa.
-        </p>
-        <p className="mt-8 text-center">
+      </div>
+      <div className="ba-panels ba-grid mt-12 md:mt-16">
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <BeforeAfterSlider
+            key={n}
+            image={`/images/caso${n}.jpg`}
+            beforeImage={`/images/antes-depois/caso${n}-antes.jpg`}
+            afterImage={`/images/antes-depois/caso${n}-depois.jpg`}
+            alt={`Antes e depois de tratamento odontológico realizado pela Dra. Jéssica Soares — caso ${n}`}
+            caption={`Caso ${n}`}
+          />
+        ))}
+      </div>
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="mt-12 text-center">
           <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-            Agendar avaliação <span className={ARROW}>→</span>
+            Agende sua consulta {ARROW}
           </a>
-        </p>
+          <p className="mx-auto mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            Imagens de pacientes reais, publicadas com autorização. Os resultados podem variar
+            de pessoa para pessoa.
+          </p>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Como funciona ---------------- */
+/* ---------------- Como funciona (layout "Em três passos") ---------------- */
 
 function HowItWorks() {
   return (
-    <section id="como-funciona" className={`${SECTION_PAD} scroll-mt-24 bg-cream`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mx-auto mb-14 max-w-[720px] text-center">
+    <section className="bg-background py-16 md:py-24" id="como-funciona">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div data-reveal className="max-w-2xl">
           <Eyebrow>Como funciona</Eyebrow>
-          <h2 className={H2}>Como funciona o atendimento</h2>
-          <p className={`${LEAD} mx-auto mt-5 max-w-[640px]`}>
-            Três passos simples até o seu tratamento.
-          </p>
+          <h2 className={H2}>Em três passos</h2>
+          <p className={LEAD}>Do primeiro contato ao pós-atendimento, tudo pensado para ser simples — inclusive pelo celular.</p>
         </div>
-        <div className="grid gap-5 min-[900px]:grid-cols-3">
+        <ul className="mt-12 grid gap-px border-t border-border">
           {STEPS.map((step) => (
-            <article key={step.num} data-reveal className="border-t-2 border-js-blue-soft px-1 pt-7">
-              <span className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.02em] text-js-blue">
-                {step.num}
-              </span>
-              <h3 className="mb-2.5 mt-4 font-display text-[1.125rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
-                {step.title}
-              </h3>
-              <p className="text-sm text-js-muted">{step.text}</p>
-            </article>
+            <li key={step.num} className="flex items-start gap-5 border-b border-border py-5">
+              <span className="eyebrow mt-1 shrink-0 text-js-blue-deep">{step.num}</span>
+              <div>
+                <p className="text-[0.95rem] font-medium text-ink">{step.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <p data-reveal className="mt-12 text-center">
-          <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-            Agende sua consulta <span className={ARROW}>→</span>
-          </a>
-        </p>
+        </ul>
+        <a className={`${BTN_DARK} mt-12 max-md:mx-auto max-md:flex max-md:w-max`} href={WA} target="_blank" rel="noopener noreferrer">Agende sua consulta {ARROW}</a>
       </div>
     </section>
   );
 }
 
-/* ---------------- Você merece o melhor atendimento ---------------- */
+/* ---------------- Sobre a clínica / Dra. Jéssica ---------------- */
 
-function WorthIt() {
+function About() {
   return (
-    <section id="atendimento" className={`${SECTION_PAD} scroll-mt-24 bg-white`}>
-      <div className={CONTAINER}>
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <section className="bg-offwhite py-16 md:py-24" id="clinica">
+      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-12 md:gap-20 md:px-10">
+        <div data-reveal className="md:col-span-6">
+          <div className="relative overflow-hidden">
+            <img className="aspect-[4/5] w-full object-cover transition-transform duration-[1600ms] ease-out hover:scale-[1.02]" src="/images/retrato.jpg" alt="Dra. Jéssica Soares em seu consultório odontológico" width="1280" height="1600" loading="lazy" />
+            <div className="pointer-events-none absolute inset-0 border border-background/40" />
+          </div>
+        </div>
+        <div className="md:col-span-5 md:col-start-8 md:pt-10">
           <div data-reveal>
-            <Eyebrow>Você merece o melhor atendimento</Eyebrow>
-            <h2 className={`${H2} mb-6`}>Você merece o melhor atendimento</h2>
-            <p className={`${LEAD} mb-4`}>
-              A busca por um sorriso saudável e bonito começa com o apoio de uma profissional
-              dedicada à saúde bucal e ao bem-estar de cada paciente.
+            <Eyebrow>Sobre a clínica</Eyebrow>
+            <h2 className="mt-6 text-[1.8rem] font-medium leading-[1.18] tracking-tight text-ink md:text-[2.4rem]">Dra. Jéssica Soares</h2>
+            <p className="mt-4 text-base font-semibold text-js-blue-deep">
+              Cirurgiã-Dentista · Implantodontista e Clínica Geral
             </p>
-            <div className="my-9 flex gap-14">
+            <span className="mb-7 mt-4 inline-block rounded-full border border-border bg-white px-4 py-2 text-[0.8125rem] font-semibold tracking-[0.04em] text-ink">
+              CRO: 144552/SP
+            </span>
+            <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                Sou cirurgiã-dentista, formada em Odontologia, com atuação como protesista e
+                implantodontista, unindo excelência técnica e sensibilidade estética na
+                reabilitação de sorrisos. Possuo atualização em Cirurgia Oral Menor, o que amplia
+                minha precisão e segurança em cada procedimento.
+              </p>
+              <p>
+                Meu trabalho é marcado por um olhar minucioso, planejamento personalizado e
+                constante aprimoramento, sempre com foco no cuidado integral e na saúde bucal dos
+                meus pacientes.
+              </p>
+              <p>
+                Dra. Jéssica Soares é reconhecida por sua atuação clínica e pelo domínio em
+                Implantes, Enxerto Ósseo, Reabilitação Oral e Prótese Dentária, além de sua
+                experiência em Odontologia Estética e Harmonização Facial. Seu compromisso é
+                oferecer um atendimento humanizado e qualificado, com foco em segurança,
+                naturalidade e resultados duradouros para cada paciente.
+              </p>
+            </div>
+          </div>
+          <div data-reveal>
+            <div className="mb-9 mt-7 flex flex-wrap gap-2.5">
+              {SPEC_CHIPS.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-border bg-white px-4 py-2 text-[0.8125rem] font-medium text-ink"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+            <ul className="grid gap-px border-t border-border">
+              {ABOUT_CHECKS.map((item) => (
+                <li key={item} className="flex items-start gap-3 border-b border-border py-5">
+                  <svg className="mt-0.5 size-4 shrink-0 text-js-blue-deep" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span className="text-sm text-muted-foreground">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8">
               <div>
-                <div className="font-display text-[2.25rem] font-bold leading-none tracking-[-0.02em] text-ink">
-                  95%
-                </div>
-                <div className="mt-2 text-sm text-js-muted">Pacientes satisfeitos</div>
+                <div className="font-display text-[2.25rem] font-bold leading-none tracking-[-0.02em] text-ink">95%</div>
+                <div className="mt-2 text-sm text-muted-foreground">Pacientes satisfeitos</div>
               </div>
               <div>
-                <div className="font-display text-[2.25rem] font-bold leading-none tracking-[-0.02em] text-ink">
-                  99%
-                </div>
-                <div className="mt-2 text-sm text-js-muted">Recomendam os nossos serviços</div>
+                <div className="font-display text-[2.25rem] font-bold leading-none tracking-[-0.02em] text-ink">99%</div>
+                <div className="mt-2 text-sm text-muted-foreground">Recomendam os nossos serviços</div>
               </div>
             </div>
-            <p className="mb-8 text-[0.8125rem] text-js-muted">Fonte: Perfil de Empresa do Google</p>
-            <p className={`${LEAD} mb-8`}>
-              Agende agora mesmo a sua consulta e conheça nosso atendimento de excelência.
-            </p>
-            <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-              Agende sua consulta <span className={ARROW}>→</span>
-            </a>
-          </div>
-          <div data-reveal className="grid grid-cols-2 gap-5">
-            <img
-              src="/images/consultorio.jpg"
-              alt="Consultório odontológico da Dra. Jéssica Soares"
-              loading="lazy"
-              className="mt-10 aspect-[4/5] w-full rounded-[2px] object-cover"
-            />
-            <img
-              src="/images/retrato.jpg"
-              alt="Retrato da dentista Dra. Jéssica Soares"
-              loading="lazy"
-              className="aspect-[4/5] w-full rounded-[2px] object-cover"
-            />
+            <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Fonte: Perfil de Empresa do Google</p>
+            <div className="mt-12 flex flex-wrap items-center gap-4 max-md:justify-center">
+              <a className={BTN_DARK} href={WA} target="_blank" rel="noopener noreferrer">Agende sua consulta {ARROW}</a>
+              <a className={BTN_OUTLINE} href="#tratamentos">Conhecer tratamentos</a>
+            </div>
           </div>
         </div>
       </div>
@@ -912,7 +816,7 @@ function WorthIt() {
   );
 }
 
-/* ---------------- Depoimentos ---------------- */
+/* ---------------- Depoimentos (carrossel reestilizado) ---------------- */
 
 function Testimonials() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -953,20 +857,20 @@ function Testimonials() {
   };
 
   const arrowCls =
-    "absolute top-[38%] z-10 hidden size-11 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-[0_4px_16px_rgba(28,40,48,0.08)] transition-[border-color,color,opacity] duration-200 hover:border-js-blue hover:text-js-blue-deep disabled:pointer-events-none disabled:opacity-0 md:flex";
+    "absolute top-[38%] z-10 hidden size-11 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-soft transition-[border-color,color,opacity] duration-200 hover:border-js-blue-deep hover:text-js-blue-deep disabled:pointer-events-none disabled:opacity-0 md:flex";
 
   return (
-    <section id="depoimentos" className={`${SECTION_PAD} scroll-mt-24 bg-cream`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mb-14 max-w-[720px]">
-          <Eyebrow>Opinião</Eyebrow>
-          <h2 className={H2}>Saiba o que nossos pacientes dizem de nós</h2>
-          <p className={`${LEAD} mt-5 max-w-[640px]`}>
+    <section id="depoimentos" className="bg-background py-16 md:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div data-reveal className="max-w-2xl">
+          <Eyebrow>Depoimentos de pacientes</Eyebrow>
+          <h2 className={H2}>O que dizem sobre nós</h2>
+          <p className={`${LEAD} max-w-[640px]`}>
             Confira as opiniões reais de pacientes realizadas no Perfil Profissional da Dra.
             Jéssica Soares no Google.
           </p>
         </div>
-        <div className="relative">
+        <div className="relative mt-20">
           <button
             type="button"
             className={`${arrowCls} -left-[22px]`}
@@ -1012,25 +916,25 @@ function Testimonials() {
           <div
             ref={trackRef}
             onScroll={update}
-            className="flex gap-5 overflow-x-auto pb-1 [scrollbar-width:none] [scroll-snap-type:x_mandatory] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-6 overflow-x-auto pb-1 [scrollbar-width:none] [scroll-snap-type:x_mandatory] [&::-webkit-scrollbar]:hidden"
           >
             {TESTIMONIALS.map((t) => (
               <article
                 key={t.name}
-                className="flex w-[85%] shrink-0 snap-start flex-col rounded-[2px] border border-border bg-white px-8 py-9 sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
+                className="flex w-[85%] shrink-0 snap-start flex-col border border-border bg-offwhite p-8 transition-colors duration-500 hover:bg-background sm:w-[calc((100%-24px)/2)] md:p-10 lg:w-[calc((100%-48px)/3)]"
               >
                 <Stars />
-                <blockquote className="flex-1 text-base leading-[1.7] text-js-muted">
+                <blockquote className="flex-1 text-sm leading-relaxed text-muted-foreground">
                   “{t.text}”
                 </blockquote>
-                <footer className="mt-6 flex items-center gap-3.5">
-                  <div className="flex size-[46px] shrink-0 items-center justify-center rounded-full bg-js-blue-wash text-[0.9375rem] font-semibold text-js-blue-deep">
+                <footer className="mt-8 flex items-center gap-4">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-js-blue-wash text-[0.7rem] tracking-[0.12em] text-ink">
                     {t.initials}
-                  </div>
-                  <div>
-                    <strong className="block text-[0.9375rem] text-ink">{t.name}</strong>
-                    <span className="text-[0.8125rem] text-js-muted">Avaliação no Google</span>
-                  </div>
+                  </span>
+                  <span>
+                    <span className="block text-sm text-ink">{t.name}</span>
+                    <span className="eyebrow text-muted-foreground">Avaliação no Google</span>
+                  </span>
                 </footer>
               </article>
             ))}
@@ -1044,7 +948,7 @@ function Testimonials() {
                 aria-label={`Ir para o slide ${i + 1}`}
                 aria-current={i === active ? "true" : undefined}
                 className={`h-1.5 cursor-pointer rounded-full border-0 p-0 transition-all duration-300 ${
-                  i === active ? "w-8 bg-js-blue-deep" : "w-1.5 bg-border"
+                  i === active ? "w-8 bg-js-blue-deep" : "w-1.5 bg-border hover:bg-js-blue-deep/50"
                 }`}
               />
             ))}
@@ -1055,34 +959,30 @@ function Testimonials() {
   );
 }
 
-/* ---------------- Dúvidas frequentes ---------------- */
+/* ---------------- Dúvidas frequentes (linhas do minhaestetica, com acordeão) ---------------- */
 
 function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className={`${SECTION_PAD} scroll-mt-24 bg-white`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mb-14 max-w-[720px]">
+    <section id="faq" className="bg-background py-16 md:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div data-reveal className="max-w-2xl">
           <Eyebrow>Dúvidas frequentes</Eyebrow>
           <h2 className={H2}>Perguntas e respostas</h2>
         </div>
-        <div className="mx-auto max-w-[860px]">
+        <ul className="mt-12 grid gap-px border-t border-border">
           {FAQ_ITEMS.map((item, i) => {
             const open = openIndex === i;
             return (
-              <div
-                key={item.q}
-                data-reveal
-                className="mb-3 overflow-hidden rounded-[2px] border border-border bg-white"
-              >
+              <li key={item.q} data-reveal className="border-b border-border py-5">
                 <button
                   type="button"
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent px-6 py-[22px] text-left font-display text-base font-semibold text-ink"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent p-0 text-left"
                   aria-expanded={open}
                   onClick={() => setOpenIndex(open ? null : i)}
                 >
-                  {item.q}
+                  <span className="text-[0.95rem] font-medium text-ink">{item.q}</span>
                   <span
                     className={`shrink-0 text-xl font-normal leading-none text-js-blue-deep transition-transform duration-300 ${
                       open ? "rotate-45" : ""
@@ -1098,169 +998,89 @@ function Faq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-[22px] text-[0.9375rem] text-js-muted">{item.a}</p>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{item.a}</p>
                   </div>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
 }
 
-/* ---------------- Bio — Dra. Jéssica ---------------- */
-
-function Bio() {
-  return (
-    <section id="dra-jessica" className={`${SECTION_PAD} scroll-mt-24 bg-cream`}>
-      <div className={CONTAINER}>
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div data-reveal>
-            <img
-              src="/images/bio.jpg"
-              alt="Dra. Jéssica Soares, cirurgiã-dentista CRO-SP 144552"
-              loading="lazy"
-              className="aspect-[3/2] w-full rounded-[2px] object-cover"
-            />
-          </div>
-          <div data-reveal>
-            <Eyebrow>Conheça a profissional</Eyebrow>
-            <h2 className={`${H2} mb-2`}>Dra. Jéssica Soares</h2>
-            <p className="mb-5 text-base font-semibold text-js-blue-deep">
-              Cirurgiã-Dentista · Implantodontista e Clínica Geral
-            </p>
-            <span className="mb-7 inline-block rounded-full border border-border bg-white px-4 py-2 text-[0.8125rem] font-semibold tracking-[0.04em] text-ink">
-              CRO: 144552/SP
-            </span>
-            <p className={`${LEAD} mb-4`}>
-              Sou cirurgiã-dentista, formada em Odontologia, com atuação como protesista e
-              implantodontista, unindo excelência técnica e sensibilidade estética na
-              reabilitação de sorrisos. Possuo atualização em Cirurgia Oral Menor, o que amplia
-              minha precisão e segurança em cada procedimento.
-            </p>
-            <p className={`${LEAD} mb-4`}>
-              Meu trabalho é marcado por um olhar minucioso, planejamento personalizado e
-              constante aprimoramento, sempre com foco no cuidado integral e na saúde bucal dos
-              meus pacientes.
-            </p>
-            <div className="mb-9 mt-7 flex flex-wrap gap-2.5">
-              {SPEC_CHIPS.map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-border bg-white px-4 py-2 text-[0.8125rem] font-medium text-ink"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-            <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-              Agende sua consulta <span className={ARROW}>→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Agendamento ---------------- */
+/* ---------------- Agendamento (faixa do minhaestetica) ---------------- */
 
 function Booking() {
   return (
-    <section id="agendamento" className={`${SECTION_PAD} scroll-mt-24 bg-white`}>
-      <div className={CONTAINER}>
-        <div data-reveal className="mx-auto max-w-[860px] text-center">
+    <section className="relative overflow-hidden bg-js-blue-wash py-16 md:py-24">
+      <div className="pointer-events-none absolute -top-24 -left-16 size-72 border border-js-blue-soft/60" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-js-blue-soft/50" aria-hidden="true" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-js-blue-soft/60 md:block" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
+        <div data-reveal>
           <Eyebrow>Agendamento</Eyebrow>
-          <h2 className={`${H2} mb-[18px]`}>Agende sua consulta</h2>
-          <p className={`${LEAD} mx-auto mb-9 max-w-[640px]`}>
-            Agende agora mesmo a sua consulta e conheça nosso atendimento de excelência.
-          </p>
-          <a href={WA} target="_blank" rel="noopener" className={BTN_DARK}>
-            Agende sua consulta <span className={ARROW}>→</span>
-          </a>
-          <div className="mt-8 flex flex-wrap justify-center gap-x-9 gap-y-3 text-[0.9375rem]">
-            <span>
-              WhatsApp: <strong className="font-semibold">(11) 95602-1384</strong>
-            </span>
-            <span>
-              Horários: <strong className="font-semibold">a confirmar com a clínica</strong>
-            </span>
-          </div>
+          <h2 className="mx-auto mt-8 max-w-[24ch] text-[2rem] font-medium leading-[1.12] tracking-tight text-ink md:text-[2.9rem]">Agende sua consulta</h2>
+          <p className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-muted-foreground">Agende agora mesmo a sua consulta e conheça nosso atendimento de excelência.</p>
+          <a className={`${BTN_DARK} mt-12`} href={WA} target="_blank" rel="noopener noreferrer">Agende sua consulta {ARROW}</a>
+          <p className="eyebrow mt-8 text-muted-foreground">WhatsApp (11) 95602-1384 — Horários: a confirmar com a clínica</p>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Localização ---------------- */
+/* ---------------- Localização (layout "Onde estamos") ---------------- */
 
 function Location() {
   return (
-    <section id="localizacao" className={`${SECTION_PAD} scroll-mt-24 bg-cream`}>
-      <div className={CONTAINER}>
-        <div className="grid items-stretch gap-14 lg:grid-cols-2 lg:gap-20">
-          <div data-reveal>
-            <Eyebrow>Localização</Eyebrow>
-            <h2 className={H2}>Onde estamos</h2>
-            <div className="my-9">
-              <div className="border-t border-border py-[18px]">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-js-muted">
-                  Endereço — Unidade II · Balneário São Francisco
-                </div>
-                <div className="text-base">
-                  Av. das Garoupas, 47 - Andar 2 - Balneário São Francisco, São Paulo - SP, CEP
-                  04473-100
-                </div>
+    <section className="bg-background py-16 md:py-24" id="localizacao">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div data-reveal className="max-w-2xl">
+          <Eyebrow>Nossa localização</Eyebrow>
+          <h2 className={H2}>Onde estamos</h2>
+        </div>
+        <div className="mt-20 grid gap-16 md:grid-cols-12 md:gap-20">
+          <div data-reveal className="md:col-span-5">
+            <dl className="border-t border-border">
+              <div className="border-b border-border py-6">
+                <dt className="eyebrow text-muted-foreground">Endereço — Unidade II · Balneário São Francisco</dt>
+                <dd className="mt-2 text-[0.95rem] text-ink">Av. das Garoupas, 47 - Andar 2 - Balneário São Francisco, São Paulo - SP, CEP 04473-100</dd>
               </div>
-              <div className="border-t border-border py-[18px]">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-js-muted">
-                  WhatsApp
-                </div>
-                <div className="text-base">
-                  <a href={WA} target="_blank" rel="noopener" className="font-medium text-ink">
-                    (11) 95602-1384
-                  </a>
-                </div>
+              <div className="border-b border-border py-6">
+                <dt className="eyebrow text-muted-foreground">Telefone / WhatsApp</dt>
+                <dd className="mt-2 text-[0.95rem] text-ink">
+                  <a href={WA} target="_blank" rel="noopener" className="font-medium text-ink no-underline transition-colors duration-300 hover:text-js-blue-deep">(11) 95602-1384</a>
+                </dd>
               </div>
-              <div className="border-t border-border py-[18px]">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-js-muted">
-                  Instagram
-                </div>
-                <div className="text-base">
-                  <a href={INSTAGRAM} target="_blank" rel="noopener" className="font-medium text-ink">
-                    @js.clinicaodontologica
-                  </a>
-                </div>
+              <div className="border-b border-border py-6">
+                <dt className="eyebrow text-muted-foreground">Instagram</dt>
+                <dd className="mt-2 text-[0.95rem] text-ink">
+                  <a href={INSTAGRAM} target="_blank" rel="noopener" className="font-medium text-ink no-underline transition-colors duration-300 hover:text-js-blue-deep">@js.clinicaodontologica</a>
+                </dd>
               </div>
-              <div className="border-t border-border py-[18px]">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-js-muted">
-                  Facebook
-                </div>
-                <div className="text-base">
-                  <a href={FACEBOOK} target="_blank" rel="noopener" className="font-medium text-ink">
-                    JS Clínica Odontológica
-                  </a>
-                </div>
+              <div className="border-b border-border py-6">
+                <dt className="eyebrow text-muted-foreground">Facebook</dt>
+                <dd className="mt-2 text-[0.95rem] text-ink">
+                  <a href={FACEBOOK} target="_blank" rel="noopener" className="font-medium text-ink no-underline transition-colors duration-300 hover:text-js-blue-deep">JS Clínica Odontológica</a>
+                </dd>
               </div>
-              <div className="border-b border-t border-border py-[18px]">
-                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-js-muted">
-                  Horários de funcionamento
-                </div>
-                <div className="text-base">A confirmar com a clínica</div>
+              <div className="border-b border-border py-6">
+                <dt className="eyebrow text-muted-foreground">Horários</dt>
+                <dd className="mt-2 text-[0.95rem] text-ink">A confirmar com a clínica</dd>
               </div>
-            </div>
-            <div className="flex flex-wrap gap-3.5">
+            </dl>
+            <div className="mt-10 flex flex-wrap gap-3.5">
               <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener" className={BTN_DARK}>
-                Como chegar
+                Como chegar {ARROW}
               </a>
               <a href={MAPS_SEARCH} target="_blank" rel="noopener" className={BTN_OUTLINE}>
                 Abrir no Google Maps
               </a>
             </div>
           </div>
-          <div data-reveal className="min-h-[420px] overflow-hidden rounded-[2px] border border-border">
+          <div data-reveal className="min-h-[420px] overflow-hidden rounded-[2px] border border-border md:col-span-6 md:col-start-7">
             <iframe
               title="Mapa — JS Clínica Odontológica II, Av. das Garoupas, 47, Balneário São Francisco, São Paulo - SP"
               src={MAP_EMBED}
@@ -1276,76 +1096,57 @@ function Location() {
   );
 }
 
-/* ---------------- Rodapé ---------------- */
+/* ---------------- Rodapé (claro, do minhaestetica) ---------------- */
 
 function SiteFooter() {
   return (
-    <footer className="bg-ink pb-10 pt-[72px] text-white/75">
-      <div className={CONTAINER}>
-        <div className="grid gap-12 min-[900px]:grid-cols-[1.4fr_1fr_1.2fr]">
-          <div>
-            <a href="#inicio" className="font-display text-[1.375rem] font-bold tracking-[-0.02em] text-white no-underline">
-              JS <span className="text-js-blue-soft">Odontologia</span>
-            </a>
-            <p className="mt-4 max-w-[340px] text-sm">
+    <footer className="bg-offwhite pt-24 pb-10">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        <div className="grid gap-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <span className="font-display text-[1.5rem] font-medium tracking-tight text-ink">JS Odontologia</span>
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
               JS Clínica Odontológica II — Implantodontia e Clínica Geral no Balneário São
               Francisco, zona sul de São Paulo.
             </p>
           </div>
-          <div>
-            <h4 className="mb-[18px] font-display text-[0.9375rem] font-semibold text-white">
-              Navegação
-            </h4>
-            <ul className="list-none">
+          <div className="md:col-span-3 md:col-start-7">
+            <p className="eyebrow text-js-blue-deep">Navegação</p>
+            <ul className="mt-6 space-y-3">
               {FOOTER_NAV.map((link) => (
-                <li key={link.href} className="mb-2.5">
-                  <a href={link.href} className="text-sm text-white/75 no-underline hover:text-white">
-                    {link.label}
-                  </a>
+                <li key={link.href}>
+                  <a className="text-sm text-muted-foreground transition-colors duration-300 hover:text-js-blue-deep" href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h4 className="mb-[18px] font-display text-[0.9375rem] font-semibold text-white">
-              Contato
-            </h4>
-            <ul className="list-none text-sm">
-              <li className="mb-2.5">
-                Av. das Garoupas, 47 - Andar 2 - Balneário São Francisco, São Paulo - SP, CEP
-                04473-100
+          <div className="md:col-span-3">
+            <p className="eyebrow text-js-blue-deep">Contato</p>
+            <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+              <li>Av. das Garoupas, 47 - Andar 2 - Balneário São Francisco, São Paulo - SP, CEP 04473-100</li>
+              <li>
+                <a href={WA} target="_blank" rel="noopener" className="transition-colors duration-300 hover:text-js-blue-deep">(11) 95602-1384</a>
               </li>
-              <li className="mb-2.5">
-                <a href={WA} target="_blank" rel="noopener" className="text-white/75 no-underline hover:text-white">
-                  (11) 95602-1384
-                </a>
+              <li>
+                <a href={INSTAGRAM} target="_blank" rel="noopener" className="transition-colors duration-300 hover:text-js-blue-deep">@js.clinicaodontologica</a>
               </li>
-              <li className="mb-2.5">
-                <a href={INSTAGRAM} target="_blank" rel="noopener" className="text-white/75 no-underline hover:text-white">
-                  @js.clinicaodontologica
-                </a>
-              </li>
-              <li className="mb-2.5">
-                <a href={FACEBOOK} target="_blank" rel="noopener" className="text-white/75 no-underline hover:text-white">
-                  Facebook
-                </a>
+              <li>
+                <a href={FACEBOOK} target="_blank" rel="noopener" className="transition-colors duration-300 hover:text-js-blue-deep">Facebook</a>
               </li>
               <li>
                 Também atendemos na Unidade I — Diadema (SP): Av. Fábio Eduardo Ramos Esquivel,
                 489 — Sala 04 — Centro, Diadema - SP, CEP 09920-575 · WhatsApp{" "}
-                <a href={WA_UNIDADE_I} target="_blank" rel="noopener" className="text-white/75 no-underline hover:text-white">
-                  (11) 93013-1332
-                </a>
+                <a href={WA_UNIDADE_I} target="_blank" rel="noopener" className="transition-colors duration-300 hover:text-js-blue-deep">(11) 93013-1332</a>
               </li>
+            </ul>
+            <ul className="mt-6 space-y-1 text-sm text-muted-foreground">
+              <li>Horários: a confirmar com a clínica</li>
             </ul>
           </div>
         </div>
-        <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/[0.14] pt-7 text-sm text-white/50">
-          <span>
-            Dra. Jéssica Soares - Implantodontista e Clínica Geral - CRO: 144552/SP © 2026 Todos
-            os Direitos Reservados.
-          </span>
-          <span>Balneário São Francisco — São Paulo, SP</span>
+        <div className="mt-20 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-border pt-8">
+          <p className="eyebrow text-muted-foreground">© 2026 DRA. JÉSSICA SOARES — IMPLANTODONTISTA E CLÍNICA GERAL. TODOS OS DIREITOS RESERVADOS.</p>
+          <p className="eyebrow text-muted-foreground">BALNEÁRIO SÃO FRANCISCO — SÃO PAULO, SP</p>
         </div>
       </div>
     </footer>
@@ -1362,16 +1163,12 @@ function Index() {
       <main>
         <Hero />
         <SubHero />
-        <TrustStrip />
-        <IntroCards />
-        <Specialist />
         <Treatments />
         <BeforeAfter />
         <HowItWorks />
-        <WorthIt />
+        <About />
         <Testimonials />
         <Faq />
-        <Bio />
         <Booking />
         <Location />
       </main>

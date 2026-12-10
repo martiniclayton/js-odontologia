@@ -1,0 +1,85 @@
+.treatment-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  gap: 0;
+  background: var(--ink);
+}
+.treatment-panel {
+  position: relative;
+  min-width: 0;
+  height: 540px;
+  overflow: hidden;
+  color: var(--primary-foreground);
+}
+.treatment-panel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.treatment-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ink) 20%, transparent) 0%, color-mix(in oklab, var(--ink) 24%, transparent) 60%, color-mix(in oklab, var(--ink) 65%, transparent) 100%);
+}
+.treatment-panel-label {
+  position: absolute;
+  z-index: 1;
+  top: 44px;
+  left: 32px;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.treatment-panel-actions {
+  position: absolute;
+  z-index: 1;
+  bottom: 44px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: center;
+}
+.treatment-panel-actions .treatment-panel-cta {
+  min-height: 52px;
+  height: auto;
+  max-width: 100%;
+  padding: 16px 24px;
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 60%, transparent);
+  border-radius: 8px;
+  color: var(--primary-foreground);
+  background: color-mix(in oklab, var(--ink) 24%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  font-size: .8rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: center;
+}
+.treatment-panel-actions .treatment-panel-cta:hover {
+  background: var(--js-blue-deep);
+  border-color: var(--js-blue-deep);
+  color: var(--ink);
+}
+.treatment-panel-actions .treatment-panel-cta:focus-visible {
+  outline: 2px solid var(--primary-foreground);
+  outline-offset: 5px;
+}
+@media (min-width: 768px) {
+  .treatment-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treatment-panel-label { left: 44px; top: 48px; font-size: 2.5rem; }
+  .treatment-panel-actions { bottom: 48px; }
+}
+@media (min-width: 1024px) {
+  .treatment-panel { height: 680px; }
+}

@@ -1,0 +1,178 @@
+/* Comparador deslizante de antes/depois — escopo isolado (prefixo .ba-),
+   mesmo padrão do TreatmentPanels. Duas colunas fixas, 100% da largura,
+   como a terceira seção (vídeos facial/corporal). */
+
+.ba-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  gap: 0;
+  background: var(--ink);
+}
+
+.ba-figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  height: 540px;
+  overflow: hidden;
+  color: var(--primary-foreground);
+}
+
+.ba-slider {
+  --pos: 50%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: ew-resize;
+  /* pan-y: o navegador rola a página no gesto vertical; só o gesto
+     horizontal chega ao slider como pointer events. Com "none" a página
+     travava em cima das fotos no mobile. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--ink);
+}
+
+.ba-slider:focus-visible {
+  outline: 2px solid var(--js-blue-deep);
+  outline-offset: -2px;
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ba-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.ba-layer.ba-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  -webkit-clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* "Antes" simulado (modo legado, uma só foto): mesma foto com filtro suave,
+   só para demonstrar o recurso. Com fotos reais (modo .ba-real), sem filtro. */
+.ba-layer.ba-before img {
+  filter: saturate(0.3) brightness(0.96) contrast(0.96);
+}
+
+.ba-real .ba-layer.ba-before img {
+  filter: none;
+}
+
+.ba-label {
+  position: absolute;
+  top: 20px;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(15, 18, 22, 0.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.ba-label-before {
+  left: 20px;
+}
+
+.ba-label-after {
+  right: 20px;
+}
+
+.ba-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(15, 18, 22, 0.35);
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(15, 18, 22, 0.35);
+  pointer-events: none;
+}
+
+.ba-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(15, 18, 22, 0.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+@media (min-width: 768px) {
+  .ba-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ba-figure {
+    height: 680px;
+  }
+}
+
+/* Variante em grade (JS Odontologia, 6 casos): 1 coluna no mobile,
+   2 no tablet, 3 no desktop, com figuras mais baixas que o padrão
+   (o padrão, 540/680px, deixaria a seção com 6 sliders longa demais). */
+.ba-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.ba-grid .ba-figure {
+  height: 400px;
+}
+@media (min-width: 768px) {
+  .ba-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ba-grid .ba-figure {
+    height: 440px;
+  }
+}
+@media (min-width: 1024px) {
+  .ba-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ba-grid .ba-figure {
+    height: 480px;
+  }
+}
