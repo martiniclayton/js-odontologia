@@ -74,6 +74,7 @@
   --color-ink: var(--ink);
   --color-offwhite: var(--offwhite);
   --color-line: var(--line);
+  --color-divider: var(--divider);
   --color-js-text: var(--js-text);
   --color-js-muted: var(--js-muted);
   --color-js-blue: var(--js-blue);
@@ -90,49 +91,57 @@
 :root {
   --radius: 0.625rem;
   /* JS Odontologia — paleta da clínica (valores oklch dos hex originais) */
-  --cream: oklch(0.9733 0.007 88.64); /* #F8F6F1 */
-  --ink: oklch(0.2693 0.0223 237.86); /* #1c2830 */
-  --offwhite: oklch(0.9741 0.0035 219.53); /* #f4f7f8 */
+  /*
+   * Sistema estético/implantodontia: off-white quente, areia, branco puro,
+   * verde-floresta profundo (#1A2E2B) e dourado champanhe (#C5A059).
+   * Os nomes js-blue-* foram mantidos para não quebrar classes existentes,
+   * mas agora representam a escala do dourado champanhe.
+   */
+  --cream: #faf9f6;
+  --ink: #1a2e2b;
+  --offwhite: #f2efe9;
   --line: #e5e5e0;
-  --js-text: oklch(0.301 0.0262 239.8); /* #22303a */
-  --js-muted: oklch(0.5271 0.0267 232.29); /* #5c6e78 */
-  --js-blue: oklch(0.6696 0.0376 229.64); /* #7e9aa8 */
-  --js-blue-deep: oklch(0.5635 0.038 230.82); /* #5f7a88 */
-  --js-blue-soft: oklch(0.8086 0.0297 224.79); /* #adc5cf */
-  --js-blue-light: oklch(0.912 0.0137 226.57); /* #d9e4e9 */
-  --js-blue-wash: oklch(0.9609 0.006 223.46); /* #eef3f5 */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2693 0.0223 237.86);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2693 0.0223 237.86);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2693 0.0223 237.86);
-  --primary: oklch(0.2693 0.0223 237.86);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.9609 0.006 223.46);
-  --secondary-foreground: oklch(0.2693 0.0223 237.86);
-  --muted: oklch(0.9741 0.0035 219.53);
-  --muted-foreground: oklch(0.5271 0.0267 232.29);
-  --accent: oklch(0.9609 0.006 223.46);
-  --accent-foreground: oklch(0.2693 0.0223 237.86);
+  --divider: rgba(0, 0, 0, 0.06);
+  --js-text: #1a2e2b;
+  --js-muted: #5e6b67;
+  --js-blue: #c5a059;
+  /* Dourado escurecido para texto pequeno sobre fundos claros (contraste AA) */
+  --js-blue-deep: #8a6a2e;
+  --js-blue-soft: #dcc79c;
+  --js-blue-light: #ede3cf;
+  --js-blue-wash: #f2efe9;
+  --background: #faf9f6;
+  --foreground: #1a2e2b;
+  --card: #ffffff;
+  --card-foreground: #1a2e2b;
+  --popover: #ffffff;
+  --popover-foreground: #1a2e2b;
+  --primary: #1a2e2b;
+  --primary-foreground: #ffffff;
+  --secondary: #f2efe9;
+  --secondary-foreground: #1a2e2b;
+  --muted: #f2efe9;
+  --muted-foreground: #5e6b67;
+  --accent: #f2efe9;
+  --accent-foreground: #1a2e2b;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9228 0.0095 222.06); /* #dfe7ea */
-  --input: oklch(0.8949 0.0112 225.99); /* #d5dee2 */
-  --ring: oklch(0.6696 0.0376 229.64); /* #7e9aa8 */
-  --chart-1: oklch(0.5635 0.038 230.82);
-  --chart-2: oklch(0.6696 0.0376 229.64);
-  --chart-3: oklch(0.8086 0.0297 224.79);
-  --chart-4: oklch(0.912 0.0137 226.57);
-  --chart-5: oklch(0.5271 0.0267 232.29);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2693 0.0223 237.86);
-  --sidebar-primary: oklch(0.2693 0.0223 237.86);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.9609 0.006 223.46);
-  --sidebar-accent-foreground: oklch(0.2693 0.0223 237.86);
-  --sidebar-border: oklch(0.9228 0.0095 222.06);
-  --sidebar-ring: oklch(0.6696 0.0376 229.64);
+  --destructive-foreground: #ffffff;
+  --border: #e6e2da;
+  --input: #dcd7cd;
+  --ring: #c5a059;
+  --chart-1: #1a2e2b;
+  --chart-2: #c5a059;
+  --chart-3: #dcc79c;
+  --chart-4: #ede3cf;
+  --chart-5: #5e6b67;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a2e2b;
+  --sidebar-primary: #1a2e2b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2efe9;
+  --sidebar-accent-foreground: #1a2e2b;
+  --sidebar-border: #e6e2da;
+  --sidebar-ring: #c5a059;
 }
 
 @layer base {
@@ -142,6 +151,11 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  main > section + section,
+  main + footer {
+    border-top: 1px solid var(--color-divider);
   }
 
   body {

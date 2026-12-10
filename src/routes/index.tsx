@@ -3,7 +3,7 @@
 // REFEITO em 2026-12-10 com o modelo VISUAL do minhaestetica
 // (odonto-care-center, commit 8afa989): cards de tratamento dele (carrossel
 // com foto 4:3, número, título, descrição e CTA de WhatsApp), títulos e
-// tamanhos de fonte dele (H2 1.9rem/2.6rem, seções py-16 md:py-24,
+// tamanhos de fonte dele (H2 1.9rem/2.6rem, seções py-20 md:py-24 lg:py-30,
 // container 1400px), comparador antes/depois arrastável dele
 // (BeforeAfterSlider, com as fotos reais dos 6 casos, divididas em
 // antes/depois), "Em três passos", "Sobre a clínica", depoimentos, FAQ,
@@ -250,13 +250,13 @@ const FOOTER_NAV = [
 /* ---------------- Utilidades de estilo (modelo minhaestetica) ---------------- */
 
 const CONTAINER = "mx-auto max-w-[1400px] px-6 md:px-10";
-const SECTION_PAD = "py-16 md:py-24";
+const SECTION_PAD = "py-20 md:py-24 lg:py-30";
 const EYEBROW = "eyebrow text-js-blue-deep";
 const H2 =
   "mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight text-ink md:text-[2.6rem]";
 const LEAD = "mt-6 text-sm leading-relaxed text-muted-foreground";
 const BTN_DARK =
-  "arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-primary-foreground transition-colors duration-400 hover:bg-js-blue-deep";
+  "arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-primary-foreground transition-[background-color,box-shadow] duration-400 hover:bg-ink/90 hover:shadow-[0_10px_30px_-12px_rgba(26,46,43,0.5)]";
 const BTN_OUTLINE =
   "inline-flex items-center rounded-lg border border-border px-6 py-3 text-[0.82rem] tracking-wide text-ink transition-colors duration-300 hover:border-js-blue-deep hover:text-js-blue-deep";
 const ARROW = (
@@ -327,8 +327,10 @@ function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[100] border-b bg-cream/90 backdrop-blur-[14px] transition-[box-shadow,border-color] duration-300 ${
-        scrolled ? "border-border shadow-[0_1px_0_rgba(0,0,0,0.02)]" : "border-transparent"
+      className={`fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${
+        scrolled
+          ? "border-divider bg-cream/70 shadow-[0_8px_30px_rgba(26,46,43,0.05)] backdrop-blur-[12px] backdrop-saturate-150"
+          : "border-transparent bg-cream"
       }`}
     >
       <div className={`${CONTAINER} flex h-[76px] items-center justify-between gap-6`}>
@@ -542,7 +544,7 @@ function SubHero() {
   };
 
   return (
-    <section id="implantodontia" className="scroll-mt-24 bg-white p-0">
+    <section id="implantodontia" className="scroll-mt-24 bg-background p-0">
       <div className="relative">
         <video
           ref={videoRef}
@@ -681,7 +683,7 @@ function Treatments() {
   const featured = TREATMENTS[0]!;
   const others = TREATMENTS.slice(1);
   return (
-    <section className="bg-offwhite py-16 md:py-24" id="tratamentos">
+    <section className="bg-offwhite py-20 md:py-24 lg:py-30" id="tratamentos">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div data-reveal className="md:col-span-7">
@@ -736,7 +738,7 @@ const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
 
 function BeforeAfter() {
   return (
-    <section className="bg-background py-16 md:py-24" id="resultados">
+    <section className="bg-background py-20 md:py-24 lg:py-30" id="resultados">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow>Antes e depois</Eyebrow>
@@ -767,7 +769,7 @@ function BeforeAfter() {
 
 function HowItWorks() {
   return (
-    <section className="bg-background py-16 md:py-24" id="como-funciona">
+    <section className="bg-offwhite py-20 md:py-24 lg:py-30" id="como-funciona">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div data-reveal className="max-w-2xl">
           <Eyebrow>Como funciona</Eyebrow>
@@ -795,7 +797,7 @@ function HowItWorks() {
 
 function About() {
   return (
-    <section className="bg-offwhite py-16 md:py-24" id="clinica">
+    <section className="bg-background py-20 md:py-24 lg:py-30" id="clinica">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-12 md:gap-20 md:px-10">
         <div data-reveal className="md:col-span-6">
           <div className="relative overflow-hidden">
@@ -921,7 +923,7 @@ function Testimonials() {
     "absolute top-[38%] z-10 hidden size-11 items-center justify-center rounded-full border border-border bg-white/90 text-ink shadow-soft transition-[border-color,color,opacity] duration-200 hover:border-js-blue-deep hover:text-js-blue-deep disabled:pointer-events-none disabled:opacity-0 md:flex";
 
   return (
-    <section id="depoimentos" className="bg-background py-16 md:py-24">
+    <section id="depoimentos" className="bg-offwhite py-20 md:py-24 lg:py-30">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div data-reveal className="max-w-2xl">
           <Eyebrow>Depoimentos de pacientes</Eyebrow>
@@ -1026,7 +1028,7 @@ function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="bg-background py-16 md:py-24">
+    <section id="faq" className="bg-background py-20 md:py-24 lg:py-30">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div data-reveal className="max-w-2xl">
           <Eyebrow>Dúvidas frequentes</Eyebrow>
@@ -1075,7 +1077,7 @@ function Faq() {
 
 function Booking() {
   return (
-    <section className="relative overflow-hidden bg-js-blue-wash py-16 md:py-24">
+    <section className="relative overflow-hidden bg-js-blue-wash py-20 md:py-24 lg:py-30">
       <div className="pointer-events-none absolute -top-24 -left-16 size-72 border border-js-blue-soft/60" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-js-blue-soft/50" aria-hidden="true" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-js-blue-soft/60 md:block" aria-hidden="true" />
@@ -1096,7 +1098,7 @@ function Booking() {
 
 function Location() {
   return (
-    <section className="bg-background py-16 md:py-24" id="localizacao">
+    <section className="bg-background py-20 md:py-24 lg:py-30" id="localizacao">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div data-reveal className="max-w-2xl">
           <Eyebrow>Nossa localização</Eyebrow>
@@ -1219,7 +1221,7 @@ function SiteFooter() {
 function Index() {
   useReveal();
   return (
-    <div className="min-h-screen bg-white font-sans text-js-text">
+    <div className="min-h-screen bg-background font-sans text-js-text">
       <Navbar />
       <main>
         <Hero />
