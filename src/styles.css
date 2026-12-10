@@ -1,0 +1,192 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ *
+ * Design system — JS Odontologia (Dra. Jéssica Soares).
+ * Paleta dela: branco, offwhite, creme (hero), ink slate, azul-acinzentado.
+ * Apenas a paleta da JS — nenhum acento fora dela — e sem botão verde de
+ * WhatsApp. Tipografia sem serifa (Inter / Inter Tight) em todo o site.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root block defines the actual color values using oklch.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* JS Odontologia — tokens próprios (bg-cream, text-ink, bg-js-blue …) */
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-offwhite: var(--offwhite);
+  --color-js-text: var(--js-text);
+  --color-js-muted: var(--js-muted);
+  --color-js-blue: var(--js-blue);
+  --color-js-blue-deep: var(--js-blue-deep);
+  --color-js-blue-soft: var(--js-blue-soft);
+  --color-js-blue-light: var(--js-blue-light);
+  --color-js-blue-wash: var(--js-blue-wash);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* JS Odontologia — paleta da clínica (valores oklch dos hex originais) */
+  --cream: oklch(0.9733 0.007 88.64); /* #F8F6F1 */
+  --ink: oklch(0.2693 0.0223 237.86); /* #1c2830 */
+  --offwhite: oklch(0.9741 0.0035 219.53); /* #f4f7f8 */
+  --js-text: oklch(0.301 0.0262 239.8); /* #22303a */
+  --js-muted: oklch(0.5271 0.0267 232.29); /* #5c6e78 */
+  --js-blue: oklch(0.6696 0.0376 229.64); /* #7e9aa8 */
+  --js-blue-deep: oklch(0.5635 0.038 230.82); /* #5f7a88 */
+  --js-blue-soft: oklch(0.8086 0.0297 224.79); /* #adc5cf */
+  --js-blue-light: oklch(0.912 0.0137 226.57); /* #d9e4e9 */
+  --js-blue-wash: oklch(0.9609 0.006 223.46); /* #eef3f5 */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2693 0.0223 237.86);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2693 0.0223 237.86);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2693 0.0223 237.86);
+  --primary: oklch(0.2693 0.0223 237.86);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9609 0.006 223.46);
+  --secondary-foreground: oklch(0.2693 0.0223 237.86);
+  --muted: oklch(0.9741 0.0035 219.53);
+  --muted-foreground: oklch(0.5271 0.0267 232.29);
+  --accent: oklch(0.9609 0.006 223.46);
+  --accent-foreground: oklch(0.2693 0.0223 237.86);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9228 0.0095 222.06); /* #dfe7ea */
+  --input: oklch(0.8949 0.0112 225.99); /* #d5dee2 */
+  --ring: oklch(0.6696 0.0376 229.64); /* #7e9aa8 */
+  --chart-1: oklch(0.5635 0.038 230.82);
+  --chart-2: oklch(0.6696 0.0376 229.64);
+  --chart-3: oklch(0.8086 0.0297 224.79);
+  --chart-4: oklch(0.912 0.0137 226.57);
+  --chart-5: oklch(0.5271 0.0267 232.29);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.2693 0.0223 237.86);
+  --sidebar-primary: oklch(0.2693 0.0223 237.86);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9609 0.006 223.46);
+  --sidebar-accent-foreground: oklch(0.2693 0.0223 237.86);
+  --sidebar-border: oklch(0.9228 0.0095 222.06);
+  --sidebar-ring: oklch(0.6696 0.0376 229.64);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Animação de entrada (fade + subida suave) ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Marquee de tratamentos (faixa na base do hero) ---------- */
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 48s linear infinite;
+}
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-marquee-track {
+    animation: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

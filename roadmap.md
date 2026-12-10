@@ -1,0 +1,4 @@
+- [x] Add the full-width facial/body section below the concept section without changing the Hero.
+- [x] Generate and include the local silent facial video and poster.
+- [x] Include the body-care video from the user's upload (silent, local, same-origin).
+- [x] Verify desktop/mobile layout, facial playback, buttons, unclipped labels, and unchanged Hero.
